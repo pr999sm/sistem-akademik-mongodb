@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Akademik Kampus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; }
+        .nav-tabs .nav-link { color: #aaa; border-color: transparent transparent #333; }
+        .nav-tabs .nav-link.active { background-color: #1e1e1e; color: #fff; border-color: #444 #444 transparent; font-weight: bold; }
+        .tab-content { background-color: #1e1e1e; padding: 20px; border: 1px solid #444; border-top: none; border-radius: 0 0 8px 8px; }
+        .table-responsive { border-radius: 8px; overflow: hidden; }
+        td, th { vertical-align: middle; }
+    </style>
+</head>
+<body class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary"><i class="bi bi-buildings"></i> Dashboard Sistem Akademik</h2>
+        <p class="text-secondary">Manajemen Data Universitas</p>
+    </div>
+
+    <!-- TABS -->
+    <ul class="nav nav-tabs" id="akademikTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mhs-pane" type="button"><i class="bi bi-people-fill me-2"></i>Mahasiswa</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#dosen-pane" type="button"><i class="bi bi-person-badge me-2"></i>Dosen</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mk-pane" type="button"><i class="bi bi-book-half me-2"></i>Matakuliah</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#kelas-pane" type="button"><i class="bi bi-door-open-fill me-2"></i>Kelas</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#jadwal-pane" type="button"><i class="bi bi-calendar-event me-2"></i>Jadwal</button></li>
+    </ul>
+
+    <!-- TAB CONTENTS -->
+    <div class="tab-content shadow-lg">
+
+        <!-- 1. MAHASISWA -->
+        <div class="tab-pane fade show active" id="mhs-pane">
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header text-info"><i class="bi bi-plus-circle me-2"></i>Tambah Mahasiswa</div>
+                <div class="card-body">
+                    <form action="/tambah_mhs" method="POST" class="row g-2">
+                        <div class="col-md-2"><input type="text" name="nim_mhs" class="form-control form-control-sm" placeholder="NIM" required></div>
+                        <div class="col-md-3"><input type="text" name="nama_mhs" class="form-control form-control-sm" placeholder="Nama" required></div>
+                        <div class="col-md-2"><input type="text" name="jurusan" class="form-control form-control-sm" placeholder="Jurusan"></div>
+                        <div class="col-md-2">
+                            <select name="status" class="form-select form-select-sm" required>
+                                <option value="">-- Pilih Status --</option>
+                                <option value="Aktif">Aktif</option>
+                                <option value="Cuti">Cuti</option>
+                                <option value="Lulus">Lulus</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2"><input type="text" name="no_telp" class="form-control form-control-sm" placeholder="No Telp"></div>
+                        <div class="col-md-1"><button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button></div>
+                    </form>
+                </div>
+            </div>
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead class="table-active"><tr><th>NIM</th><th>Nama</th><th>Jurusan</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for mhs in mahasiswa %}
+                    <tr>
+                        <td>{{ mhs.nim_mhs }}</td><td class="fw-bold">{{ mhs.nama_mhs }}</td><td><span class="badge text-bg-secondary">{{ mhs.jurusan }}</span></td>
+                        <td><span class="badge text-bg-success">{{ mhs.status }}</span></td>
+                        <td><a href="/hapus_mhs/{{ mhs._id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 2. DOSEN -->
+        <div class="tab-pane fade" id="dosen-pane">
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header text-info"><i class="bi bi-plus-circle me-2"></i>Tambah Dosen</div>
+                <div class="card-body">
+                    <form action="/tambah_dosen" method="POST" class="row g-2">
+                        <div class="col-md-3"><input type="text" name="nidn" class="form-control form-control-sm" placeholder="NIDN" required></div>
+                        <div class="col-md-4"><input type="text" name="nama_dosen" class="form-control form-control-sm" placeholder="Nama Dosen" required></div>
+                        <div class="col-md-3"><input type="text" name="kode_dosen" class="form-control form-control-sm" placeholder="Kode Dosen" required></div>
+                        <div class="col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button></div>
+                    </form>
+                </div>
+            </div>
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead class="table-active"><tr><th>NIDN</th><th>Nama Dosen</th><th>Kode Dosen</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for d in dosen %}
+                    <tr>
+                        <td>{{ d.nidn }}</td><td class="fw-bold">{{ d.nama_dosen }}</td><td><span class="badge text-bg-info">{{ d.kode_dosen }}</span></td>
+                        <td><a href="/hapus_dosen/{{ d._id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 3. MATAKULIAH -->
+        <div class="tab-pane fade" id="mk-pane">
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header text-info"><i class="bi bi-plus-circle me-2"></i>Tambah Matakuliah</div>
+                <div class="card-body">
+                    <form action="/tambah_mk" method="POST" class="row g-2">
+                        <div class="col-md-3"><input type="text" name="kode_mk" class="form-control form-control-sm" placeholder="Kode MK" required></div>
+                        <div class="col-md-5"><input type="text" name="nama_mk" class="form-control form-control-sm" placeholder="Nama Matakuliah" required></div>
+                        <div class="col-md-2"><input type="number" name="sks" class="form-control form-control-sm" placeholder="SKS" required></div>
+                        <div class="col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button></div>
+                    </form>
+                </div>
+            </div>
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead class="table-active"><tr><th>Kode MK</th><th>Nama Matakuliah</th><th>SKS</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for mk in matakuliah %}
+                    <tr>
+                        <td><span class="badge text-bg-primary">{{ mk.kode_mk }}</span></td><td class="fw-bold">{{ mk.nama_mk }}</td><td>{{ mk.sks }} SKS</td>
+                        <td><a href="/hapus_mk/{{ mk._id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 4. KELAS -->
+        <div class="tab-pane fade" id="kelas-pane">
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header text-info"><i class="bi bi-plus-circle me-2"></i>Tambah Kelas</div>
+                <div class="card-body">
+                    <form action="/tambah_kelas" method="POST" class="row g-2">
+                        <div class="col-md-4"><input type="text" name="id_kelas" class="form-control form-control-sm" placeholder="ID/No Kelas" required></div>
+                        <div class="col-md-6"><input type="text" name="ruangan" class="form-control form-control-sm" placeholder="Lokasi Ruangan" required></div>
+                        <div class="col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button></div>
+                    </form>
+                </div>
+            </div>
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead class="table-active"><tr><th>ID Kelas</th><th>Ruangan</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for k in kelas %}
+                    <tr>
+                        <td><span class="badge text-bg-warning text-dark">{{ k.id_kelas }}</span></td><td>{{ k.ruangan }}</td>
+                        <td><a href="/hapus_kelas/{{ k._id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 5. JADWAL -->
+        <div class="tab-pane fade" id="jadwal-pane">
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header text-info"><i class="bi bi-plus-circle me-2"></i>Tambah Jadwal (Relasional)</div>
+                <div class="card-body">
+                    <form action="/tambah_jadwal" method="POST" class="row g-2">
+                        <div class="col-md-2"><input type="text" name="id_jadwal" class="form-control form-control-sm" placeholder="ID Jadwal" required></div>
+                        
+                        <!-- Pilihan Matakuliah dari DB -->
+                        <div class="col-md-3">
+                            <select name="kode_mk" class="form-select form-select-sm" required>
+                                <option value="">-- Pilih Matkul --</option>
+                                {% for mk in matakuliah %}<option value="{{ mk.kode_mk }}">{{ mk.nama_mk }}</option>{% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Pilihan Dosen dari DB -->
+                        <div class="col-md-2">
+                            <select name="kode_dosen" class="form-select form-select-sm" required>
+                                <option value="">-- Pilih Dosen --</option>
+                                {% for d in dosen %}<option value="{{ d.kode_dosen }}">{{ d.nama_dosen }}</option>{% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Pilihan Kelas dari DB -->
+                        <div class="col-md-2">
+                            <select name="no_ruang" class="form-select form-select-sm" required>
+                                <option value="">-- Pilih Ruang --</option>
+                                {% for k in kelas %}<option value="{{ k.id_kelas }}">{{ k.ruangan }}</option>{% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-1"><input type="text" name="hari" class="form-control form-control-sm" placeholder="Hari"></div>
+                        <div class="col-md-2"><input type="text" name="jam" class="form-control form-control-sm" placeholder="Jam"></div>
+                        
+                        <div class="col-md-10 d-flex gap-2 mt-2">
+                            <input type="text" name="kel_praktek" class="form-control form-control-sm" placeholder="Kel Praktek (Opsional)">
+                            <input type="text" name="kode_gabung" class="form-control form-control-sm" placeholder="Kode Gabung (Opsional)">
+                        </div>
+                        <div class="col-md-2 mt-2"><button type="submit" class="btn btn-sm btn-primary w-100">Simpan Jadwal</button></div>
+                    </form>
+                </div>
+            </div>
+            
+            <table class="table table-dark table-striped table-hover border-secondary">
+                <thead class="table-active"><tr><th>Mata Kuliah</th><th>Kode MK</th><th>Dosen</th><th>Ruang</th><th>Waktu</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for j in jadwal %}
+                    <tr>
+                        <td class="fw-bold">{{ j.nama_mk }}</td>
+                        <td><span class="badge text-bg-primary">{{ j.kode_mk }}</span></td>
+                        <td><span class="badge border border-secondary text-light">{{ j.kode_dosen }}</span></td>
+                        <td><span class="badge text-bg-warning text-dark">{{ j.no_ruang }}</span></td>
+                        <td><div class="text-info fw-bold">{{ j.hari }}</div><i class="bi bi-clock me-1 text-secondary"></i><small>{{ j.jam }}</small></td>
+                        <td><a href="/hapus_jadwal/{{ j._id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
